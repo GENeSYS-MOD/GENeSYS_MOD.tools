@@ -8,3 +8,11 @@ common-definitions/
 # python caches and IDE settings
 __pycache__/
 .idea/
+GIS_&_Timeseries_Tool/geodata/*
+# keep the small example data so the example notebook runs out of the box
+!GIS_&_Timeseries_Tool/geodata/example_germany.geojson
+!GIS_&_Timeseries_Tool/geodata/example_germany_eez.geojson
+!GIS_&_Timeseries_Tool/geodata/example_germany_bathymetry.nc
+GIS_&_Timeseries_Tool/output
+GIS_&_Timeseries_Tool/__pycache__
+GIS_&_Timeseries_Tool/cutouts
