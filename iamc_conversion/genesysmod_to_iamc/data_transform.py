@@ -398,9 +398,7 @@ def generate_secondary_energy(data_wrapper: dw.DataWrapper):
     #     transport_values = transport_values.replace({'unit': entry}, map_units_technology[entry] + "/yr")
     # transport_values = _rename(transport_values, 'technology', map_secondary_energy_transport)
 
-    map_secondary_energy_other = dr.loadmap_from_csv('secondary_energy_other')
-    other_values = prod_values[prod_values['technology'].isin(map_secondary_energy_other.keys())].copy()
-    other_values = _rename(other_values, 'technology', map_secondary_energy_other)
+    other_values = _select(prod_values, dr.loadmap_from_csv('secondary_energy_other'))
     other_values['unit'] = 'EJ/yr'
 
     secondary_energy = pd.concat([power_values, heat_values, other_values])
