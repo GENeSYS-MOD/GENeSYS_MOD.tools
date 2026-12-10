@@ -629,15 +629,9 @@ def _generate_load_factors(data_wrapper: dw.DataWrapper, excel_file: str, sheet_
     dataframe = pd.concat([dataframe.assign(year=str(y)) for y in settings.years])
     dataframe = _to_iamc(dataframe, 'technology', 'mean')
 
-    # dataframe = dataframe.replace({'Region': 'UK'}, 'GB')
-    # dataframe = dataframe.replace({'Region': 'NONEU_Balkan'}, 'Non-EU-Balkans')
-    #
-    # iso2_mapping = dr.loadmap_iso2_countries()
-    #
-    # for r in iso2_mapping:
-    #     dataframe = dataframe.replace({'Region': r}, iso2_mapping[r])
+    dataframe = _rename(dataframe, 'Region', dr.loadmap_iso2_countries())
 
-    data_wrapper.transformed_data['loadFactor ' + excel_file] = dataframe
+    data_wrapper.transformed_data['loadFactor ' + sheet_name] = dataframe
 
 
 def generate_load_demand_series(data_wrapper: dw.DataWrapper, input_file: str):
