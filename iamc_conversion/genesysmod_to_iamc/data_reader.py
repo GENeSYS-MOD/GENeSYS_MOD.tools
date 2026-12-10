@@ -45,7 +45,8 @@ def loadmap_iso2_countries():
 def load_gdx_file(input_file, gams_dir):
     file_name = input_file + ".gdx"
     logging.info('Loading gdx with output results')
-    output_gdx = gdxpds.to_dataframes(settings.input_path / file_name, gams_dir=gams_dir)
+    output_gdx = gdxpds.to_dataframes(settings.input_path / file_name, gams_dir=gams_dir,
+                                      symbols=list(DEF_CSV_TABLES.values()))
 
     return dw.DataWrapper(input_file, output_gdx)
 
