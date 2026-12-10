@@ -54,9 +54,6 @@ def generate_final_energy_series(data_wrapper: dw.DataWrapper, series_name: str,
 
     output_frame = pd.concat(outputs)
 
-    output_frame = output_frame.replace({'Region': 'UK'}, 'GB')
-    output_frame = output_frame.replace({'Region': 'NONEU_Balkan'}, 'Non-EU-Balkans')
-
     for r in iso2_mapping:
         output_frame = output_frame.replace({'Region': r}, iso2_mapping[r])
 
