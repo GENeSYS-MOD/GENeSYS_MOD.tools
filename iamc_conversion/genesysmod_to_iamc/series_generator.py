@@ -13,15 +13,13 @@ def generate_final_energy_series(data_wrapper: dw.DataWrapper, series_name: str,
     _filtered = _finalenergy_demand.as_pandas()[_finalenergy_demand['subannual'] == 'Year']
     _filtered = _filtered[_filtered['variable'] == fuel_name]
     _filtered = _filtered.groupby(['region', 'year'])['value'].sum().reset_index()
-    _filtered.head(10)
 
-    for year in DEF_YEARS:
+    for year in settings.years:
         _series = data_wrapper.demand_series[series_name].copy()
         _series['unit'] = 'EJ/yr'
-        _series['model'] = DEF_MODEL_AND_VERSION
+        _series['model'] = settings.model
         _series['fuel'] = fuel_name
-        _series['scenario'] = data_wrapper.capacity_values['scenario'][0]
-        _series = dt._set_scenarios(_series)
+        _series = dt._set_scenarios(_series, data_wrapper)
         _series['year'] = year
         # group by relevant values and take the sum
         _frame = _series.groupby(
@@ -32,11 +30,9 @@ def generate_final_energy_series(data_wrapper: dw.DataWrapper, series_name: str,
     outputs = []
     iso2_mapping = dr.loadmap_iso2_countries()
 
-    for year in DEF_YEARS:
+    for year in settings.years:
         for region in regions:
             _yearly = _filtered.copy()
-            #if region == 'UK':
-            #    region = 'GB'
             if region == 'NONEU_Balkan':
                 region_key = 'Non-EU-Balkans'
             elif region == 'UK':
@@ -58,15 +54,12 @@ def generate_final_energy_series(data_wrapper: dw.DataWrapper, series_name: str,
 
     output_frame = pd.concat(outputs)
 
-    output_frame = output_frame.replace({'Region': 'UK'}, 'GB')
-    output_frame = output_frame.replace({'Region': 'NONEU_Balkan'}, 'Non-EU-Balkans')
-
     for r in iso2_mapping:
         output_frame = output_frame.replace({'Region': r}, iso2_mapping[r])
 
     data_wrapper.output_series[fuel_name] = output_frame
 
-    output_frame.to_csv(series_name + ".csv")
+    output_frame.to_csv(settings.output_path / (series_name + ".csv"))
     return output_frame
 
 
@@ -89,4 +82,4 @@ def output_series(data_wrapper: dw.DataWrapper):
 
     output_file = data_wrapper.input_file + "_series.csv"
 
-    idataframe.to_csv(DEF_OUTPUT_PATH / output_file)
+    idataframe.to_csv(settings.output_path / output_file)

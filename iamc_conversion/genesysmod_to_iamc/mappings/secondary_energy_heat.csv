@@ -1,49 +1,22 @@
-CHP_Biomass_Solid,Heat|Residential and Commercial|Biomass
-CHP_Biomass_Solid_CCS,Heat|Residential and Commercial|Biomass
-CHP_Coal_Hardcoal,Heat|Residential and Commercial|Coal|Hard coal|w/o CCS
-CHP_Coal_Hardcoal_CCS,Heat|Residential and Commercial|Coal|Hard coal|w/ CCS
-CHP_Coal_Lignite,Heat|Residential and Commercial|Coal|Lignite|w/o CCS
-CHP_Coal_Lignite_CCS,Heat|Residential and Commercial|Coal|Lignite|w/ CCS
-CHP_Gas_CCGT_Biogas,Heat|Residential and Commercial|Gas|CCGT|w/o CCS
-CHP_Gas_CCGT_Biogas_CCS,Heat|Residential and Commercial|Gas|CCGT|w/ CCS
-CHP_Gas_CCGT_Natural,Heat|Residential and Commercial|Gas|CCGT|w/o CCS
-CHP_Gas_CCGT_Natural_CCS,Heat|Residential and Commercial|Gas|CCGT|w/ CCS
-CHP_Gas_CCGT_SynGas,Heat|Residential and Commercial|Gas|Synthetic Methane|w/o CCS
-CHP_Hydrogen_FuelCell,Heat|Residential and Commercial|Hydrogen|Fuel Cell
-CHP_Oil,Heat|Residential and Commercial|Oil
-HHI_BF_BOF,Heat|Coal|w/o CCS
-HHI_BF_BOF_CCS,Heat|Coal|w/ CCS
-HHI_Bio_BF_BOF,Heat|Biomass
-HHI_DRI_EAF,Heat|Gas
-HHI_DRI_EAF_CCS,Heat|Gas
-HHI_H2DRI_EAF,Heat|Other
-HHI_Molten_Electrolysis,Heat|Other
-HHI_Scrap_EAF,Heat|Other
-HLI_Biomass,Heat|Biomass
-HLI_Direct_Electric,Heat|Other
-HLI_Fuelcell,Heat|Hydrogen
-HLI_Fuelcell,Heat|Other
-HLI_Gas_Boiler,Heat|Gas
-HLI_Geothermal,Heat|Geothermal
-HLI_Hardcoal,Heat|Coal|Hard coal|w/o CCS
-HLI_Lignite,Heat|Coal|Lignite|w/o CCS
-HLI_Oil_Boiler,Heat|Oil
-HLI_Solar_Thermal,Heat|Solar
-HB_Biomass,Heat|Biomass
-HB_Direct_Electric,Heat|Other
-HB_Gas_Boiler,Heat|Gas
-HB_Geothermal,Heat|Geothermal
-HB_Hardcoal,Heat|Coal|Hard coal|w/o CCS
-HB_Heatpump_Aerial,Heat|Other
-HB_Heatpump_Ground,Heat|Other
-HB_Lignite,Heat|Coal|Lignite|w/o CCS
-HB_Oil_Boiler,Heat|Oil
-HB_Solar_Thermal,Heat|Solar
-HMHI_Biomass,Heat|Biomass
-HMHI_Gas,Heat|Gas
-HMHI_Gas_CCS,Heat|Gas
-HMHI_HardCoal,Heat|Coal|Hard coal|w/o CCS
-HMHI_HardCoal_CCS,Heat|Coal|Hard coal|w/ CCS
-HMHI_Oil,Heat|Oil
-HMHI_Steam_Electric,Heat|Other
-X_Fuel_Cell,Heat|Other
+CHP_Biomass_Solid,Secondary Energy|Heat|Biomass|w/o CCS
+CHP_Biomass_Solid_CCS,Secondary Energy|Heat|Biomass|w/ CCS
+CHP_Coal_Hardcoal,Secondary Energy|Heat|Coal|w/o CCS
+CHP_Coal_Hardcoal_CCS,Secondary Energy|Heat|Coal|w/ CCS
+CHP_Coal_Lignite,Secondary Energy|Heat|Coal|w/o CCS
+CHP_Coal_Lignite_CCS,Secondary Energy|Heat|Coal|w/ CCS
+CHP_Gas_CCGT_Biogas,Secondary Energy|Heat|Biomass|w/o CCS
+CHP_Gas_CCGT_Biogas_CCS,Secondary Energy|Heat|Biomass|w/ CCS
+CHP_Gas_CCGT_Natural,Secondary Energy|Heat|Gas|w/o CCS
+CHP_Gas_CCGT_Natural_CCS,Secondary Energy|Heat|Gas|w/ CCS
+CHP_Gas_CCGT_SynGas,Secondary Energy|Heat|Other
+CHP_Hydrogen_FuelCell,Secondary Energy|Heat|Hydrogen
+CHP_Oil,Secondary Energy|Heat|Oil|w/o CCS
+CHP_WasteToEnergy,Secondary Energy|Heat|Other
+HD_Electric_Boiler,Secondary Energy|Heat|Electricity
+HD_Heatpump_Air,Secondary Energy|Heat|Electricity
+HD_Heatpump_ExcessHeat,Secondary Energy|Heat|Electricity
+HD_Geothermal,Secondary Energy|Heat|Geothermal
+HD_Solar_Thermal,Secondary Energy|Heat|Solar
+HD_Gas_Boiler:1,Secondary Energy|Heat|Gas|w/o CCS
+HD_Gas_Boiler:2,Secondary Energy|Heat|Biomass|w/o CCS
+HD_Gas_Boiler:3,Secondary Energy|Heat|Other

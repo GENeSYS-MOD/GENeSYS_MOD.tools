@@ -1,4 +1,5 @@
-D_Battery_Li-Ion,Battery|Lithium-Ion
-D_Battery_Redox,Battery|Redox Flow
-D_CAES,Compressed Air
-D_PHS,Hydro|Pumped Storage
+D_Battery_Li-Ion,Capacity|Electricity|Electricity Storage|Lithium-Ion
+D_Battery_Redox,Capacity|Electricity|Electricity Storage|Redox Flow
+D_CAES,Capacity|Electricity|Electricity Storage|Compressed Air
+D_PHS,Capacity|Electricity|Electricity Storage|Pumped Storage
+D_PHS_Residual,Capacity|Electricity|Electricity Storage|Pumped Storage

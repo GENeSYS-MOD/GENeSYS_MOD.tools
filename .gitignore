@@ -3,6 +3,11 @@ iamc_conversion/genesysmod_to_iamc/__pycache__/
 iamc_conversion/.ipynb_checkpoints/
 iamc_conversion/genesysmod_to_iamc/out/
 iamc_conversion/genesysmod_to_iamc/input/
+# definition repositories that nomenclature clones next to a nomenclature.yaml
+common-definitions/
+# python caches and IDE settings
+__pycache__/
+.idea/
 GIS_&_Timeseries_Tool/geodata/*
 # keep the small example data so the example notebook runs out of the box
 !GIS_&_Timeseries_Tool/geodata/example_germany.geojson
