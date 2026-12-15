@@ -1,0 +1,16 @@
+type,region,year,week,reader,ramping,ccs,weighted,peaking,baseyear,h2,intertemporal,errorcheck,demandfc
+OneNodeSimple,FR,2030,1,TXTandCSV,0,1,1,minrun,off,0.37,1,2,0
+OneNodeStorage,DE,2050,26,TXT,1,0,0,default,strict,0.37,0,0,1
+TwoNodes,FR,2050,52,CSV,1,1,1,off,strict,1,1,0,1
+OneNodeStorage,DE,2030,52,CSV,0,0,0,off,off,0,0,2,0
+OneNodeSimple,DE,2050,1,TXTandCSV,1,0,1,minrun,strict,0,0,0,1
+TwoNodes,FR,2030,26,TXT,0,0,0,default,off,1,1,2,0
+OneNodeStorage,FR,2030,1,TXT,1,1,1,default,strict,0,0,2,0
+TwoNodes,DE,2050,1,CSV,0,1,0,minrun,off,1,0,2,1
+OneNodeSimple,DE,2050,26,TXTandCSV,0,1,0,off,strict,1,1,0,0
+OneNodeSimple,DE,2030,52,CSV,1,0,1,default,off,0.37,0,0,1
+TwoNodes,DE,2050,26,CSV,0,0,1,minrun,strict,0,1,0,1
+OneNodeStorage,FR,2050,52,TXT,1,1,0,minrun,strict,1,0,0,0
+OneNodeSimple,DE,2030,1,TXT,0,1,0,off,off,0.37,0,0,1
+OneNodeSimple,FR,2030,52,TXTandCSV,1,1,0,default,off,0.37,0,0,1
+TwoNodes,FR,2030,26,TXT,1,0,0,default,strict,0.37,0,2,0

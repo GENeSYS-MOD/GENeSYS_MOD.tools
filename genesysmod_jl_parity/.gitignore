@@ -1,0 +1,5 @@
+# generated per base commit (compare.jl keeps them in its cache, not here)
+fixtures/
+reference/
+cache/
+*.log
