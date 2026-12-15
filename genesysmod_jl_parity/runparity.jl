@@ -286,7 +286,7 @@ function run_cases(mode, opts)
         if model === nothing
             d = error_digest(extras); tf = 0.0
         else
-            tf = @elapsed fp = fingerprint(model; extras=extras)
+            tf = @elapsed fp = fingerprint(model; extras=extras, reduce=haskey(opts, "reduce"))
             c.name in tolerant && (kept[c.name] = fp)
             d = digest(fp)
             isempty(dumps) || write_dump(joinpath(dumps, c.name * ".dump"), fp)

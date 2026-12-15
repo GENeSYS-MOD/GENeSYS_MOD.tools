@@ -69,6 +69,28 @@ dg(m; kw...) = digest(fingerprint(m; kw...))
         @test family("TrC7_TradeCapacityLimitNonPower2025|H2|DE|FR") == "TrC7_TradeCapacityLimitNonPower2025"
     end
 
+    @testset "reduced LP" begin
+        # a column fixed at 0, one used nowhere, and a row left empty: gone with reduce, not without
+        function lp(; extra)
+            m = Model()
+            @variable(m, x >= 0); @variable(m, y >= 0)
+            @constraint(m, c1, x + y >= 1); @objective(m, Min, x + 2y)
+            if extra
+                @variable(m, z >= 0); fix(z, 0; force=true)
+                @variable(m, unused >= 0)
+                set_normalized_coefficient(c1, z, 3.0)
+                @constraint(m, c0, 2z <= 5)
+            end
+            return m
+        end
+        rdg(m) = digest(fingerprint(m; reduce=true))
+        @test isempty(compare_digests(rdg(lp(extra=true)), rdg(lp(extra=false))))
+        @test !isempty(compare_digests(dg(lp(extra=true)), dg(lp(extra=false))))
+        # a row that fails at 0 stays, so an infeasible model never reduces to a feasible one
+        m = lp(extra=false); @variable(m, w >= 0); fix(w, 0; force=true); @constraint(m, bad, w >= 1)
+        @test !isempty(compare_digests(rdg(m), rdg(lp(extra=false))))
+    end
+
     @testset "dump round trip and row diff" begin
         fp = fingerprint(toy(fixit=true))
         path = joinpath(mktempdir(), "toy.dump")

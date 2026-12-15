@@ -45,6 +45,7 @@ julia compare.jl --repo=../../GENeSYSMOD.jl --base=main --enforce-coverage --sol
 | `--detail[=n]` | full dumps and a row-level diff of the first n differing cases (default 5) |
 | `--tier=1`, `--filter=<regex>` | a subset of the cases (`--tier=1` is 5 cases, a few minutes) |
 | `--enforce-coverage` | fail unless the cases together generate every constraint family in `src/` |
+| `--reduce` | compare the LPs rather than the models as built: on both sides, drop the columns fixed at 0, the columns with no nonzero coefficient, and the rows left empty that hold at 0. Use it for a change that stops creating such columns (for example declaring variables only where they can be non-zero). Its references are cached apart (`reference-reduced`) |
 | `--shuffle=<seed>` | build in a random order (order independence) |
 | `--solve=cplex\|highs`, `--heavy` | also the solve tier; `--heavy` adds the full-year classic dispatch |
 | `--packages=A,B` | extra packages in both environments |

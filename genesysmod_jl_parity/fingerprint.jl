@@ -42,10 +42,12 @@ canon_set(s::MOI.GreaterThan) = ">=\t" * cnum(s.lower)
 canon_set(s::MOI.Interval) = "in\t" * cnum(s.lower) * "\t" * cnum(s.upper)
 canon_set(s) = "set\t" * string(s)
 
-function canon_terms(f::GenericAffExpr)
+function canon_terms(f::GenericAffExpr; drop=nothing, used=nothing)
     terms = Tuple{String,Float64}[]
     for (v, c) in f.terms
         c == 0 && continue
+        drop === nothing || (v in drop && continue)
+        used === nothing || push!(used, v)
         push!(terms, (name(v), c))
     end
     sort!(terms; by=first)
@@ -53,8 +55,15 @@ function canon_terms(f::GenericAffExpr)
     f.constant == 0 || push!(parts, "+const*" * cnum(f.constant))
     return join(parts, "\t")
 end
-canon_terms(f::GenericQuadExpr) = "quad\t" * string(f)
-canon_terms(f) = "func\t" * string(f)
+canon_terms(f::GenericQuadExpr; kw...) = "quad\t" * string(f)
+canon_terms(f; kw...) = "func\t" * string(f)
+
+# whether a row with no term left holds (0 is in its set)
+empty_row_holds(s::MOI.EqualTo) = s.value == 0
+empty_row_holds(s::MOI.LessThan) = 0 <= s.upper
+empty_row_holds(s::MOI.GreaterThan) = 0 >= s.lower
+empty_row_holds(s::MOI.Interval) = s.lower <= 0 <= s.upper
+empty_row_holds(s) = false
 
 function canon_variable(v::VariableRef)
     lb = has_lower_bound(v) ? cnum(lower_bound(v)) : "-"
@@ -65,12 +74,22 @@ function canon_variable(v::VariableRef)
 end
 
 """
-    fingerprint(model; extras=Dict{String,String}()) -> Fingerprint
+    fingerprint(model; extras=Dict{String,String}(), reduce=false) -> Fingerprint
 
 Canonicalise `model`. `extras` carries other outputs of the build that must not change,
 such as the `considered_duals` returned by `genesysmod_equ` (pass them already as strings).
+
+`reduce = true` canonicalises the LP the model stands for rather than the model as built, for
+changes that stop creating columns a solver's presolve removes at once:
+- a variable fixed at 0 is left out, and so are its terms in every row and in the objective;
+- a variable with no non-zero coefficient in any row or the objective is left out;
+- a row with no term left is left out if it holds at 0; one that fails stays, as a marker of an
+  infeasible model.
+Two models with equal reduced fingerprints are the same LP up to such columns and rows.
 """
-function fingerprint(model::Model; extras::AbstractDict=Dict{String,String}())
+function fingerprint(model::Model; extras::AbstractDict=Dict{String,String}(), reduce::Bool=false)
+    drop = reduce ? Set(v for v in all_variables(model) if is_fixed(v) && fix_value(v) == 0) : nothing
+    used = reduce ? Set{VariableRef}() : nothing
     constraints = Dict{String,String}()
     unnamed = Dict{String,Int}()
     duplicates = String[]
@@ -78,7 +97,9 @@ function fingerprint(model::Model; extras::AbstractDict=Dict{String,String}())
         F == VariableRef && continue   # bounds, fixes, integrality: captured per variable
         for con in all_constraints(model, F, S)
             obj = constraint_object(con)
-            row = canon_set(obj.set) * "\t" * canon_terms(obj.func)
+            terms = canon_terms(obj.func; drop=drop, used=used)
+            reduce && isempty(terms) && empty_row_holds(obj.set) && continue
+            row = canon_set(obj.set) * "\t" * terms
             nm = name(con)
             if isempty(nm)
                 unnamed[row] = get(unnamed, row, 0) + 1
@@ -89,14 +110,16 @@ function fingerprint(model::Model; extras::AbstractDict=Dict{String,String}())
             end
         end
     end
+    objterms = canon_terms(objective_function(model); drop=drop, used=used)
     variables = Dict{String,String}()
     for v in all_variables(model)
+        reduce && (v in drop || !(v in used)) && continue
         nm = name(v)
         isempty(nm) && (nm = "<anonymous>#" * string(index(v).value))
         haskey(variables, nm) && push!(duplicates, "V:" * nm)
         variables[nm] = canon_variable(v)
     end
-    objective = string(objective_sense(model)) * "\t" * canon_terms(objective_function(model))
+    objective = string(objective_sense(model)) * "\t" * objterms
     return Fingerprint(constraints, unnamed, variables, objective,
         Dict{String,String}(string(k) => string(v) for (k, v) in extras), sort!(duplicates))
 end

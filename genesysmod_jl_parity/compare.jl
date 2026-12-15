@@ -3,7 +3,11 @@
 #   julia compare.jl --repo=<GENeSYSMOD.jl checkout> --base=<git ref> [--head=<git ref>]
 #                    [--strict] [--detail[=n]] [--tier=1|2] [--filter=<regex>] [--enforce-coverage]
 #                    [--shuffle=<seed>] [--solve=cplex|highs] [--heavy] [--packages=CPLEX,...]
-#                    [--cache=<dir>]
+#                    [--cache=<dir>] [--reduce]
+#
+# --reduce compares the LPs rather than the models as built: columns fixed at 0, columns with no
+# coefficient anywhere and rows left empty are taken out on both sides first (see `fingerprint`).
+# Use it for changes that stop creating such columns; its reference digests are cached apart.
 #
 # Without --head, the head side is the working tree of --repo, uncommitted changes included.
 #
@@ -30,7 +34,7 @@ using TOML
 const TOOL = @__DIR__
 const DEPS = ["JuMP", "HiGHS", "Ipopt", "SHA", "TOML", "Test", "Printf", "Random", "Logging"]
 const GENESYSMOD_UUID = "9f3a37f9-d498-4265-a124-3ae3e9ff3acf"
-const PASS = ["tier", "filter", "enforce-coverage", "shuffle"]   # options handed to runparity.jl
+const PASS = ["tier", "filter", "enforce-coverage", "shuffle", "reduce"]   # options handed to runparity.jl
 
 function parse_opts(args)
     opts = Dict{String,String}()
@@ -124,7 +128,7 @@ function main(args)
     stamp("base $(opts["base"]) = $(first(base, 12)), cache $(bdir)")
     bsrc = export_commit(repo, base, joinpath(bdir, "src"))
     benv = make_env(joinpath(bdir, "env"), bsrc; extra=extra)
-    fixtures = joinpath(bdir, "fixtures"); refs = joinpath(bdir, "reference")
+    fixtures = joinpath(bdir, "fixtures"); refs = joinpath(bdir, haskey(opts, "reduce") ? "reference-reduced" : "reference")
     runs = joinpath(cache, "runs"); mkpath(runs)
     log = joinpath(runs, Libc.strftime("%Y%m%d-%H%M%S", time()) * ".log")
     stamp("full output also in $(log)")
